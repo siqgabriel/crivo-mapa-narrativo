@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa Narrativo da sua empresa (Copy)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* Plano: o convite da oficina como mundo visual. Papel creme, tinta quase preta, um laranja só,
+   título geométrico pesado e subtítulo em serifa itálica. Coluna única à esquerda, arco laranja no canto. Tema único por escolha. */
+:root{color-scheme:light;--papel:#f6f1eb;--cartao:#fffaf4;--tinta:#1c211f;--cinza:#5e6360;--linha:#ddd5ca;--laranja:#f28705;--laranja-esc:#b5650f;--pessego:#fbe5cd;
+--display:"Outfit","Avenir Next","Segoe UI",system-ui,sans-serif;--serifa:"Playfair Display",Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{background:var(--papel)}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--display);font-size:18px;line-height:1.5;overflow-x:hidden;position:relative;min-height:100%}
+h1,h2,h3{text-wrap:balance;margin:0;letter-spacing:-.02em;line-height:1.05}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--laranja);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.arco{position:absolute;top:-520px;right:-520px;width:900px;height:900px;border:64px solid var(--laranja);border-radius:50%;pointer-events:none}
+.pagina{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:56px 24px 96px}
+.topo{display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:var(--cinza);font-size:17px;max-width:520px}
+.topo img{height:54px;width:auto;display:block}
+.etiqueta{display:inline-block;background:var(--pessego);color:var(--laranja-esc);font-weight:600;font-size:13px;letter-spacing:.2em;text-transform:uppercase;padding:9px 18px;border-radius:999px}
+.italico{font-family:var(--serifa);font-style:italic;color:var(--laranja-esc);font-weight:400}
+.botao{background:var(--tinta);color:var(--papel);border:0;border-radius:999px;padding:14px 28px;font-weight:600;font-size:17px;cursor:pointer}
+.botao:hover{background:#000}
+a.botao{text-decoration:none;display:inline-block;cursor:pointer}
+.botao.claro{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--tinta)}
+.botao.claro:hover{background:var(--pessego)}
+.acoes{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:36px}
+.aviso{color:#a3320b;font-size:15px;font-weight:500;min-height:1.5em;margin-top:14px}
+@media (max-width:640px){.arco{top:-300px;right:-330px;width:560px;height:560px;border-width:40px}.pagina{padding-top:36px}.topo{max-width:70%}}
+</style>
+<div class="arco" aria-hidden="true"></div>
+<main class="pagina">
+  <div class="topo"><img src="data:image/png;base64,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" alt="Crivo Hub"><span>convida você para um balanço de histórias</span></div>
+
+<style>
+#intro{margin-top:64px}
+#intro h1{font-size:clamp(44px,9vw,84px);font-weight:700;margin-top:22px}
+#intro .italico{font-size:clamp(24px,4.6vw,38px);margin-top:14px;line-height:1.2}
+#intro .texto{max-width:60ch;margin-top:32px;display:grid;gap:14px}
+.fatos{display:flex;flex-wrap:wrap;margin:44px 0 0;padding:0;list-style:none}
+.fatos li{padding:0 28px;border-left:1.5px solid var(--linha)}
+.fatos li:first-child{padding-left:0;border-left:0}
+.fatos b{display:block;font-size:34px;font-weight:600;line-height:1.1}
+.fatos li:first-child b{color:var(--laranja);font-size:52px;font-weight:700;line-height:.95}
+.fatos span{color:var(--cinza);font-size:16px}
+.aceite{display:flex;gap:12px;align-items:flex-start;margin-top:40px;max-width:60ch;font-size:16px;color:var(--cinza)}
+.aceite input{width:20px;height:20px;margin-top:3px;accent-color:var(--laranja);flex:none}
+.assina{margin-top:44px;font-size:19px;color:var(--cinza)}
+.assina b{color:var(--tinta)}
+.assina small{display:block;font-size:15px}
+@media (max-width:640px){.fatos{gap:18px 0}.fatos li{padding:0 18px}.fatos b{font-size:26px}.fatos li:first-child b{font-size:40px}}
+</style>
+  <section id="intro">
+    <span class="etiqueta">Oficina de narrativas</span>
+    <h1>Mapa narrativo da sua empresa</h1>
+    <p class="italico">para quem participou de “Entre histórias e sentidos”</p>
+    <div class="texto">
+      <p>No fim do ano, toda empresa faz um balanço de números. Este questionário é um convite para pensar em um balanço de histórias.</p>
+      <p>Você vai responder a 12 perguntas sobre as narrativas que circulam na sua empresa. Pense no que acontece hoje, não no que você gostaria que acontecesse.</p>
+      <p>Suas respostas individuais são confidenciais. Ao terminar, você recebe um retorno geral na hora, e depois agendamos uma reunião online para a devolutiva e para pensar em desdobramentos.</p>
+    </div>
+    <ul class="fatos">
+      <li><b>12</b><span>perguntas</span></li>
+      <li><b>8 min</b><span>tempo estimado</span></li>
+      <li><b>5 blocos</b><span>eu, nós, vozes, mundo, futuros</span></li>
+    </ul>
+    <label class="aceite" for="aceite"><input type="checkbox" id="aceite"><span>Concordo em compartilhar minhas respostas com a Crivo Hub para a devolutiva individual. Trechos só serão usados fora dela de forma anônima.</span></label>
+    <div class="acoes"><button class="botao" id="comecar" type="button">Começar o mapa</button></div>
+    <p class="aviso" id="aviso-intro" role="alert"></p>
+    <p class="assina">Facilitação: <b>Tainah Veras</b><small>Consultora parceira da Crivo Hub · Encontro GERH-SP</small></p>
+  </section>
+
+<style>
+#fluxo{margin-top:56px}
+.progresso{display:flex;gap:6px;max-width:420px;margin-bottom:28px}
+.progresso i{flex:1;height:5px;border-radius:3px;background:var(--linha)}
+.progresso i.feito{background:var(--laranja)}
+.passo-n{color:var(--cinza);font-size:15px;margin-left:12px}
+#fluxo h2{font-size:clamp(34px,6.5vw,56px);font-weight:700;margin-top:18px}
+#fluxo .italico{font-size:clamp(21px,3.6vw,28px);margin-top:8px}
+.pergunta{margin-top:44px;border:0;padding:0;min-width:0}
+.pergunta legend,.aberta label{font-size:21px;font-weight:600;line-height:1.3;padding:0;max-width:34em;display:block}
+.pergunta legend em,.aberta label em{font-style:normal;color:var(--laranja)}
+.opcoes{display:grid;gap:10px;margin-top:18px;max-width:680px}
+.opcao{display:flex;gap:14px;align-items:flex-start;background:var(--cartao);border:1.5px solid var(--linha);border-radius:16px;padding:15px 18px;cursor:pointer;transition:border-color .15s,background .15s}
+.opcao:hover{border-color:var(--tinta)}
+.opcao input{appearance:none;width:20px;height:20px;border:1.5px solid var(--cinza);border-radius:50%;margin:3px 0 0;flex:none;background:#fff}
+.opcao input:checked{border:6px solid var(--laranja)}
+.opcao:has(input:checked){border-color:var(--laranja);background:var(--pessego)}
+.aberta{margin-top:44px}
+.aberta textarea,.campo input{display:block;width:100%;max-width:680px;margin-top:16px;background:var(--cartao);border:1.5px solid var(--linha);border-radius:16px;padding:14px 18px}
+.aberta textarea{min-height:150px;resize:vertical;line-height:1.5}
+.campos{display:grid;gap:22px;margin-top:36px}
+.campo label{font-weight:600;font-size:17px}
+.campo input{margin-top:8px;max-width:460px}
+.nota{color:var(--cinza);font-size:16px;max-width:60ch;margin-top:18px}
+</style>
+  <section id="fluxo" hidden></section>
+
+<style>
+#resultado{margin-top:56px}
+.nivel{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap;margin-top:22px}
+.nivel .media{font-size:clamp(84px,17vw,140px);font-weight:700;color:var(--laranja);line-height:.85;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.nivel h2{font-size:clamp(32px,6vw,54px);font-weight:700}
+.nivel .italico{font-size:22px}
+.escala{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:36px;max-width:680px}
+.escala div{border-top:6px solid var(--linha);padding-top:8px;font-size:14px;color:var(--cinza);line-height:1.25}
+.escala div.aqui{border-color:var(--laranja);color:var(--tinta);font-weight:600}
+.escala small{display:block;font-variant-numeric:tabular-nums}
+.leitura{max-width:60ch;margin-top:32px;font-size:20px}
+.passo{max-width:60ch;margin-top:18px;padding-left:18px;border-left:4px solid var(--laranja)}
+.passo b{display:block;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--laranja-esc)}
+#resultado h3{font-size:28px;font-weight:700;margin-top:60px}
+.blocos{display:grid;gap:14px;margin-top:22px;max-width:680px}
+.bloco{display:grid;grid-template-columns:92px 1fr 44px;gap:14px;align-items:center}
+.bloco b{font-weight:600;letter-spacing:.08em;font-size:15px}
+.bloco .trilho{height:14px;background:var(--linha);border-radius:7px;overflow:hidden}
+.bloco .trilho i{display:block;height:100%;background:var(--tinta);border-radius:7px}
+.bloco.forte .trilho i{background:var(--laranja)}
+.bloco.fragil .trilho i{background:var(--laranja-esc);opacity:.55}
+.bloco span{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.bloco small{grid-column:2/4;margin-top:-10px;font-size:13px;color:var(--cinza)}
+.ganchos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:28px}
+.gancho{background:var(--cartao);border:1.5px solid var(--linha);border-radius:20px;padding:24px}
+.gancho .etiqueta{font-size:11px;padding:6px 12px}
+.gancho h4{margin:14px 0 8px;font-size:22px;font-weight:700;letter-spacing:.04em}
+.gancho.fragil p{font-family:var(--serifa);font-style:italic;font-size:23px;line-height:1.3;color:var(--laranja-esc)}
+.suas{display:grid;gap:18px;margin-top:22px;max-width:60ch}
+.suas dt{font-size:15px;color:var(--cinza)}
+.suas dd{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.proximo{background:var(--tinta);color:var(--papel);border-radius:24px;padding:32px;margin-top:60px}
+.proximo h3{margin-top:0!important;color:var(--papel)}
+.proximo p{margin-top:12px;max-width:58ch;color:#e6dfd6}
+.proximo .botao{background:var(--laranja);color:var(--tinta)}
+.proximo .botao:hover{background:#ff9a1f}
+.proximo .botao.claro{background:transparent;color:var(--papel);box-shadow:inset 0 0 0 1.5px var(--papel)}
+.proximo .botao.claro:hover{background:#333}
+#copia{display:block;width:100%;min-height:200px;margin-top:20px;border-radius:14px;border:0;padding:14px;background:var(--papel);color:var(--tinta);font-size:14px}
+#copia[hidden]{display:none}
+.rodape{color:var(--cinza);font-size:14px;margin-top:28px;max-width:70ch}
+@media (max-width:520px){.bloco{grid-template-columns:76px 1fr 38px;gap:10px}.escala div{font-size:12px}}
+</style>
+  <section id="resultado" hidden></section>
+</main>
+
+<script src="jspdf.umd.min.js"></script>
+<script>
+(function(){
+"use strict";
+var BLOCOS=[
+ {id:"eu",nome:"EU",sub:"Histórias herdadas",
+  forte:"Você tem consciência das histórias que herdou sobre trabalho, carreira e o papel do RH, e as revisita.",
+  fragil:"Que história sobre ser RH você herdou? O que ela deixa de fora?",
+  q:[{n:1,t:"Pense na história que você mais conta sobre a sua própria trajetória profissional. Como ela costuma ser?",o:["Não costumo contar a minha história no trabalho.","Uma história de resistência: dei conta de tudo, apesar de tudo.","Uma história de aprendizados, com erros, viradas e pessoas importantes.","Uma história que eu revejo de tempos em tempos e que muda conforme eu mudo."]},
+     {n:2,t:"Quando você defende uma decisão sobre pessoas (como uma promoção, um desligamento, uma mudança de política), o argumento que mais pesa costuma ser:",o:["“Sempre foi assim aqui.”","O que a liderança espera ouvir.","Dados e boas práticas de mercado.","Dados somados às histórias de quem será afetado pela decisão."]}]},
+ {id:"nos",nome:"NÓS",sub:"Histórias que circulam",
+  forte:"As histórias que circulam entre as pessoas já são vistas, e há espaços para contá-las e recontá-las.",
+  fragil:"Que história a sua equipe conta sobre si mesma? O que poderia ser diferente nela?",
+  q:[{n:3,t:"Qual é a história de corredor (ou de grupo de WhatsApp) mais repetida na sua empresa hoje?",o:["Uma história de medo: quem vai sair, quem vai ser cortado, o que vai mudar.","Uma história de cansaço: ninguém aguenta mais o ritmo.","Uma história de resultado: batemos (ou não batemos) a meta.","Uma história de orgulho: o que estamos construindo em conjunto."]},
+     {n:4,t:"Quando um projeto importante dá errado, a história que fica é:",o:["A busca por culpados.","O silêncio, como se nada tivesse acontecido.","Uma versão oficial que poucas pessoas reconhecem.","Uma conversa aberta sobre o que se aprendeu."]}]},
+ {id:"vozes",nome:"VOZES",sub:"Quem é ouvido",
+  forte:"Diferentes vozes participam das histórias da empresa, inclusive as que contradizem a versão oficial.",
+  fragil:"Quem raramente é ouvido na sua empresa? O que essas pessoas contariam?",
+  q:[{n:5,t:"Se alguém fosse contar a história de 2026 da sua empresa, de quem seriam as vozes principais?",o:["Só da alta liderança.","Da liderança e de quem bateu as metas.","De algumas áreas, além da liderança.","De pessoas de diferentes áreas, níveis e trajetórias, inclusive de quem raramente é ouvido."]},
+     {n:6,t:"Quando alguém traz uma história que contradiz a versão oficial (sobre clima, liderança ou um processo, por exemplo), o que costuma acontecer?",o:["A história é vista como reclamação ou ruído.","A história é ouvida, mas nada muda.","A história vira um ponto de atenção a ser investigado.","A história é tratada como um dado valioso e ajuda a rever decisões."]}]},
+ {id:"mundo",nome:"MUNDO",sub:"Histórias que viram critério",
+  forte:"Há atenção para as narrativas que viram critério: o que é reconhecido, recompensado e tratado como óbvio.",
+  fragil:"O que a sua empresa recompensa sem perceber? Que processo merece ter a sua história revista?",
+  q:[{n:7,t:"Na sua empresa, quem costuma ser elogiado em público?",o:["Quem bateu a meta a qualquer custo.","Quem mais se sacrificou (horas extras, finais de semana).","Quem entregou resultado com qualidade.","Quem fez o time crescer junto."]},
+     {n:8,t:"Pense em um processo de RH que todo mundo considera “óbvio” (como avaliação de desempenho, onboarding, reconhecimento). O que se pode dizer sobre a história por trás desse processo?",o:["Ninguém sabe mais por que é feito assim.","É uma história conhecida, mas nunca foi questionada.","É uma história que já foi questionada, mas segue igual.","É uma história revisitada de tempos em tempos, com as pessoas envolvidas."]}]},
+ {id:"futuros",nome:"FUTUROS",sub:"O que pode ser diferente",
+  forte:"A empresa abre espaço para imaginar futuros no plural e testar alternativas.",
+  fragil:"O que a sua empresa trata como inevitável? Que futuro ainda não foi imaginado em conjunto?",
+  q:[{n:9,t:"Quando a sua empresa fala de futuro, ela costuma falar de:",o:["Um único cenário, definido no planejamento.","Metas para o próximo ano.","Alguns cenários possíveis, discutidos pela liderança.","Futuros possíveis, imaginados com pessoas de diferentes áreas."]},
+     {n:10,t:"Pense em algo na sua empresa que parece muito consolidado (mesmo que não seja necessariamente efetivo ou inclusivo), como um ritmo de trabalho, um jeito de liderar ou uma forma de medir resultados. Como isso é encarado no dia a dia?",o:["Ninguém cogita mudar, é visto como parte da natureza da empresa.","As pessoas questionam em conversas informais, mas o assunto não chega nos espaços de decisão.","Algumas lideranças já colocaram o tema em discussão, mas nada mudou ainda.","Há espaço para imaginar alternativas e testar outros jeitos, mesmo que em pequena escala."]}]}
+];
+var ABERTAS=[
+ {n:11,t:"Que história que circula hoje na sua empresa você gostaria de mudar em 2027? Para quem essa mudança faria mais diferença: lideranças, equipes, quem está chegando, toda a empresa?"},
+ {n:12,t:"Imagine que estamos em dezembro de 2027 e a sua empresa tem uma nova história pra contar sobre as pessoas que fazem parte dela. Que história é essa? O que precisaria acontecer ao longo de 2027 para ela ser verdadeira?"}
+];
+var NIVEIS=[
+ {max:1.7,faixa:"1,0 a 1,7",nome:"Narrativa espontânea",texto:"As histórias acontecem na sua empresa sem que alguém olhe para elas com muita intenção. Elas circulam pelos corredores e moldam decisões de forma silenciosa.",passo:"Começar a escutar: perceber quais histórias se repetem e o que elas dizem sobre o que a empresa valoriza."},
+ {max:2.5,faixa:"1,8 a 2,5",nome:"Narrativa declarada",texto:"Existe uma história oficial, comunicada de cima para baixo, mas ela nem sempre conversa com o que as pessoas vivem e contam no dia a dia.",passo:"Aproximar a história oficial das cenas reais (ou mesmo modificá-la a partir disso), trazendo exemplos, rostos e mais vozes para o que já é comunicado no dia a dia."},
+ {max:3.3,faixa:"2,6 a 3,3",nome:"Narrativa cultivada",texto:"O RH já coleta e faz circular histórias reais, e elas começam a dar sentido a indicadores, valores e momentos da empresa.",passo:"Dar o próximo passo: usar as histórias para revisar critérios, rituais e decisões, e não só para comunicar o que é importante."},
+ {max:4,faixa:"3,4 a 4,0",nome:"Narrativa cocriada",texto:"As histórias informam decisões e futuros, e diferentes vozes participam da construção do que a empresa conta sobre si.",passo:"Sustentar e ampliar: cuidar para que novas vozes continuem entrando e que nenhuma história se torne a única história."}
+];
+var CHAVE="mapa-narrativo-v1", TOTAL=7, DL=null;
+var S={passo:0,resp:{},abertas:{},quem:{nome:"",cargo:"",empresa:"",email:"",telefone:""},ordem:{},aceite:false};
+try{var g=JSON.parse(localStorage.getItem(CHAVE)||"null");if(g&&g.resp)S=g;}catch(e){}
+S.quem=S.quem||{};["nome","cargo","empresa","email","telefone"].forEach(function(k){if(typeof S.quem[k]!=="string")S.quem[k]="";});
+function salvar(){try{localStorage.setItem(CHAVE,JSON.stringify(S));}catch(e){}}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function virg(n){return n.toFixed(1).replace(".",",");}
+function ordem(n){
+  if(!S.ordem[n]){var a=[0,1,2,3];for(var i=3;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}S.ordem[n]=a;}
+  return S.ordem[n];
+}
+function calcular(resp){
+  var medias=BLOCOS.map(function(b){return (resp[b.q[0].n]+resp[b.q[1].n])/2;});
+  var geral=Math.round(medias.reduce(function(a,b){return a+b;},0)/5*10)/10;
+  var f=0,r=-1;
+  medias.forEach(function(m,i){if(m>medias[f])f=i;});
+  medias.forEach(function(m,i){if(i!==f&&(r<0||m<medias[r]))r=i;});
+  var nv=0;while(geral>NIVEIS[nv].max)nv++;
+  return{medias:medias,geral:geral,forte:f,fragil:r,nivel:nv};
+}
+function barra(p){var h='<div class="progresso" role="img" aria-label="Etapa '+p+' de '+TOTAL+'">';for(var i=1;i<=TOTAL;i++)h+='<i'+(i<=p?' class="feito"':'')+'></i>';return h+'</div>';}
+var ENVIO="https://docs.google.com/forms/d/e/1FAIpQLSeGBPJakF-s9Kvi_qrdVj74mXuo2SJL2CJUf823ZCTwO05E6A/formResponse";
+var ENTRADAS=[980100184,1022020129,474444171,1568042412,227688333,323915997,308994449,1082790907,1804195970,1207490735,1024659715,898298256,75745025,159842378,1768737009,424676458,1018918059,938851528,1306486755,290356625,432045632,445234415,1960335130,1134626904,1098661077,678524016];
+function urlEnvio(){
+  var r=calcular(S.resp),v=[S.quem.nome,S.quem.cargo,S.quem.empresa,S.quem.email,S.quem.telefone,virg(r.geral),NIVEIS[r.nivel].nome];
+  r.medias.forEach(function(m){v.push(virg(m));});
+  v.push(BLOCOS[r.forte].nome,BLOCOS[r.fragil].nome);
+  BLOCOS.forEach(function(b){b.q.forEach(function(q){var p=S.resp[q.n];v.push("("+p+" pt) "+q.o[p-1]);});});
+  v.push((S.abertas[11]||"").trim(),(S.abertas[12]||"").trim());
+  return ENVIO+"?usp=pp_url"+v.map(function(x,i){return "&entry."+ENTRADAS[i]+"="+encodeURIComponent(String(x).trim()||"-");}).join("")+"&submit=Submit";
+}
+function botoes(ultimo){return (ultimo?'<p class="nota">Ao concluir, suas respostas são enviadas para a Crivo Hub. Uma aba de confirmação do Google se abre. Depois, é só voltar para esta página para ver o seu mapa.</p>':'')+'<div class="acoes"><button class="botao claro" type="button" data-ir="voltar">Voltar</button>'+(ultimo?'<a class="botao" id="concluir" role="button" tabindex="0" target="_blank" rel="noopener">Concluir e ver meu mapa</a>':'<button class="botao" type="button" data-ir="avancar">Continuar</button>')+'</div><p class="aviso" id="aviso" role="alert"></p>';}
+function mostrar(){
+  var intro=$("intro"),fluxo=$("fluxo"),res=$("resultado"),p=S.passo;
+  intro.hidden=p!==0;fluxo.hidden=!(p>=1&&p<=7);res.hidden=p!==8;
+  if(p===0){$("aceite").checked=!!S.aceite;return;}
+  if(p===8){resultado();return;}
+  var h=barra(p);
+  if(p<=5){
+    var b=BLOCOS[p-1];
+    h+='<span class="etiqueta">Bloco '+p+' de 5</span><h2>'+b.nome+'</h2><p class="italico">'+b.sub+'</p>';
+    b.q.forEach(function(q){
+      h+='<fieldset class="pergunta"><legend><em>'+q.n+'.</em> '+esc(q.t)+'</legend><div class="opcoes">';
+      ordem(q.n).forEach(function(i){
+        var id="q"+q.n+"-"+i;
+        h+='<label class="opcao" for="'+id+'"><input type="radio" name="q'+q.n+'" id="'+id+'" value="'+(i+1)+'"'+(S.resp[q.n]===i+1?" checked":"")+'><span>'+esc(q.o[i])+'</span></label>';
+      });
+      h+='</div></fieldset>';
+    });
+  }else if(p===6){
+    h+='<span class="etiqueta">Perguntas abertas</span><h2>A história que você quer contar</h2><p class="italico">para fechar 2026 e imaginar 2027</p>';
+    ABERTAS.forEach(function(q){
+      h+='<div class="aberta"><label for="a'+q.n+'"><em>'+q.n+'.</em> '+esc(q.t)+'</label><textarea id="a'+q.n+'" data-n="'+q.n+'" maxlength="1500">'+esc(S.abertas[q.n]||"")+'</textarea></div>';
+    });
+  }else{
+    h+='<span class="etiqueta">Quase lá</span><h2>Para quem vai a devolutiva?</h2><p class="italico">seu retorno geral aparece em seguida</p>'+
+    '<p class="nota">Usamos estes dados só para entrar em contato e agendar a sua reunião online de devolutiva, de cerca de 45 minutos.</p><div class="campos">'+
+    '<div class="campo"><label for="c-nome">Seu nome</label><input id="c-nome" data-c="nome" autocomplete="name" value="'+esc(S.quem.nome)+'"></div>'+
+    '<div class="campo"><label for="c-cargo">Cargo</label><input id="c-cargo" data-c="cargo" autocomplete="organization-title" value="'+esc(S.quem.cargo)+'"></div>'+
+    '<div class="campo"><label for="c-empresa">Empresa</label><input id="c-empresa" data-c="empresa" autocomplete="organization" value="'+esc(S.quem.empresa)+'"></div>'+
+    '<div class="campo"><label for="c-email">E-mail</label><input id="c-email" data-c="email" type="email" autocomplete="email" value="'+esc(S.quem.email)+'"></div>'+
+    '<div class="campo"><label for="c-tel">Telefone com DDD</label><input id="c-tel" data-c="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" value="'+esc(S.quem.telefone)+'"></div></div>';
+  }
+  fluxo.innerHTML=h+botoes(p===7);
+  atualizarConcluir();
+}
+function atualizarConcluir(){
+  var c=$("concluir");if(!c)return;
+  if(validar())c.removeAttribute("href");else c.href=urlEnvio();
+}
+function validar(){
+  var p=S.passo;
+  if(p<=5){var b=BLOCOS[p-1];if(!S.resp[b.q[0].n]||!S.resp[b.q[1].n])return "Escolha uma alternativa em cada pergunta para continuar.";}
+  if(p===6&&(!(S.abertas[11]||"").trim()||!(S.abertas[12]||"").trim()))return "Escreva algumas linhas em cada pergunta. É a partir delas que a devolutiva acontece.";
+  if(p===7){if(!S.quem.nome.trim())return "Informe o seu nome.";if(!S.quem.cargo.trim())return "Informe o seu cargo.";if(S.quem.telefone.replace(/\D/g,"").length<10)return "Informe um telefone com DDD.";if(!/^\S+@\S+\.\S+$/.test(S.quem.email.trim()))return "Informe um e-mail válido para agendarmos a devolutiva.";}
+  return "";
+}
+function ir(n){S.passo=n;salvar();mostrar();window.scrollTo(0,0);}
+function resumo(){
+  var r=calcular(S.resp),L=[];
+  L.push("MAPA NARRATIVO · Entre histórias e sentidos · Encontro GERH-SP");
+  L.push("Nome: "+S.quem.nome);L.push("Cargo: "+S.quem.cargo);L.push("Empresa: "+(S.quem.empresa||"não informada"));L.push("E-mail: "+S.quem.email);L.push("Telefone: "+S.quem.telefone);L.push("");
+  L.push("Nível geral: "+virg(r.geral)+" · "+NIVEIS[r.nivel].nome);
+  L.push("Médias por bloco: "+BLOCOS.map(function(b,i){return b.nome+" "+virg(r.medias[i]);}).join(" | "));
+  L.push("Bloco mais forte: "+BLOCOS[r.forte].nome);L.push("Bloco mais frágil: "+BLOCOS[r.fragil].nome);L.push("");
+  BLOCOS.forEach(function(b){b.q.forEach(function(q){var v=S.resp[q.n];L.push(q.n+". ("+v+" pt) "+q.o[v-1]);});});
+  L.push("");
+  ABERTAS.forEach(function(q){L.push(q.n+". "+q.t);L.push((S.abertas[q.n]||"").trim());L.push("");});
+  return L.join("\n");
+}
+function gerarPDF(){
+  var d=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),W=210,H=297,M=20,y=0,PT=0.3528;
+  var TINTA=[28,33,31],CINZA=[94,99,96],LAR=[242,135,5],ESC=[181,101,15],LINHA=[221,213,202];
+  var r=calcular(S.resp),nv=NIVEIS[r.nivel],f=BLOCOS[r.forte],g=BLOCOS[r.fragil];
+  function limpa(s){return String(s).replace(/[\u201c\u201d]/g,'"').replace(/[\u2018\u2019]/g,"'").replace(/[^\x00-\xff]/g,"");}
+  function fundo(){d.setFillColor(246,241,235);d.rect(0,0,W,H,"F");}
+  function cabe(h){if(y+h>H-20){d.addPage();fundo();y=M;}}
+  function txt(s,o){
+    d.setFont(o.font||"helvetica",o.style||"normal");d.setFontSize(o.size);d.setTextColor.apply(d,o.cor||TINTA);
+    var x=o.x||M,ls=d.splitTextToSize(limpa(s),o.w||(W-M-x)),lh=o.size*PT*(o.lh||1.4);
+    ls.forEach(function(l){cabe(lh);d.text(l,x,y+o.size*PT*0.85);y+=lh;});
+  }
+  function titulo(s){y+=9;cabe(22);txt(s,{size:15,style:"bold"});y+=3;}
+  fundo();
+  d.setDrawColor.apply(d,LAR);d.setLineWidth(11);d.circle(W+8,-12,62,"S");
+  try{var im=document.querySelector(".topo img");d.addImage(im.src,"PNG",M,14,30,30*im.naturalHeight/im.naturalWidth);}catch(e){}
+  y=40;d.setFillColor(251,229,205);d.roundedRect(M,y,56,8,4,4,"F");
+  d.setFont("helvetica","bold");d.setFontSize(8);d.setTextColor.apply(d,ESC);d.text("SEU MAPA NARRATIVO",M+5,y+5.2,{charSpace:0.6});
+  y+=13;
+  txt([S.quem.nome,S.quem.cargo,S.quem.empresa].filter(function(v){return v&&v.trim();}).join("  ·  "),{size:10,cor:CINZA,w:120});
+  txt([S.quem.email,S.quem.telefone,new Date().toLocaleDateString("pt-BR")].filter(function(v){return v&&v.trim();}).join("  ·  "),{size:9,cor:CINZA,w:120});
+  txt("Oficina Entre histórias e sentidos · Encontro GERH-SP · Facilitação: Tainah Veras",{size:9,cor:CINZA,w:120});
+  y+=10;
+  d.setFont("helvetica","bold");d.setFontSize(64);d.setTextColor.apply(d,LAR);var m=virg(r.geral);d.text(m,M-1,y+19);var lw=d.getTextWidth(m);
+  d.setFont("times","italic");d.setFontSize(13);d.setTextColor.apply(d,ESC);d.text("média geral, de 1 a 4",M+lw+6,y+8);
+  d.setFont("helvetica","bold");d.setFontSize(24);d.setTextColor.apply(d,TINTA);d.text(limpa(nv.nome),M+lw+6,y+18);
+  y+=28;
+  var sw=(W-2*M-6)/4;
+  NIVEIS.forEach(function(n,i){
+    var x=M+i*(sw+2),aq=i===r.nivel;
+    d.setFillColor.apply(d,aq?LAR:LINHA);d.rect(x,y,sw,1.6,"F");
+    d.setFont("helvetica",aq?"bold":"normal");d.setFontSize(8);d.setTextColor.apply(d,aq?TINTA:CINZA);
+    d.text(n.faixa,x,y+5.5);d.text(n.nome.replace("Narrativa ",""),x,y+9.2);
+  });
+  y+=17;
+  txt(nv.texto,{size:12});y+=4;
+  var y0=y;txt("PRÓXIMO PASSO",{size:8,style:"bold",cor:ESC,x:M+5});txt(nv.passo,{size:11,x:M+5});
+  d.setFillColor.apply(d,LAR);d.rect(M,y0,1.2,y-y0,"F");
+  titulo("Seus cinco blocos");
+  BLOCOS.forEach(function(b,i){
+    cabe(11);
+    d.setFont("helvetica","bold");d.setFontSize(9);d.setTextColor.apply(d,TINTA);d.text(b.nome,M,y+3);
+    d.setFillColor.apply(d,LINHA);d.roundedRect(M+24,y,128,3.2,1.6,1.6,"F");
+    d.setFillColor.apply(d,i===r.forte?LAR:i===r.fragil?[210,160,105]:TINTA);d.roundedRect(M+24,y,128*r.medias[i]/4,3.2,1.6,1.6,"F");
+    d.text(virg(r.medias[i]),W-M,y+3,{align:"right"});
+    d.setFont("helvetica","normal");d.setFontSize(8);d.setTextColor.apply(d,CINZA);
+    d.text(limpa(b.sub+(i===r.forte?" · bloco mais forte":i===r.fragil?" · bloco mais frágil":"")),M+24,y+7.5);
+    y+=11.5;
+  });
+  y+=5;cabe(30);
+  txt("BLOCO MAIS FORTE · "+f.nome,{size:8,style:"bold",cor:ESC});y+=1;txt(f.forte,{size:11});
+  y+=6;cabe(30);
+  txt("BLOCO MAIS FRÁGIL · "+g.nome,{size:8,style:"bold",cor:ESC});y+=1;txt(g.fragil,{size:14,font:"times",style:"italic",cor:ESC});
+  titulo("As histórias que você trouxe");
+  txt("A história que você gostaria de mudar em 2027",{size:9,cor:CINZA});txt((S.abertas[11]||"").trim()||"(sem resposta)",{size:11});y+=4;
+  txt("A história que quer contar em dezembro de 2027",{size:9,cor:CINZA});txt((S.abertas[12]||"").trim()||"(sem resposta)",{size:11});
+  titulo("Suas respostas");
+  BLOCOS.forEach(function(b){b.q.forEach(function(q){
+    cabe(16);txt(q.n+". "+q.t,{size:9,cor:CINZA});txt(q.o[S.resp[q.n]-1],{size:10.5,style:"bold"});y+=3;
+  });});
+  titulo("Agora, a devolutiva individual");
+  txt("Em uma reunião online de cerca de 45 minutos, a Tainah Veras aprofunda este mapa com você, combina uma prática para testar com a sua equipe e conversa sobre caminhos possíveis.",{size:11});
+  y+=6;txt("O Mapa Narrativo é uma ferramenta de reflexão e conversa, não um teste psicométrico validado.",{size:8,cor:CINZA});
+  return d.output("blob");
+}
+function resultado(){
+  var r=calcular(S.resp),nv=NIVEIS[r.nivel],f=BLOCOS[r.forte],g=BLOCOS[r.fragil];
+  var h=barra(TOTAL)+'<span class="etiqueta">Seu mapa narrativo</span>'+
+  '<div class="nivel"><div class="media">'+virg(r.geral)+'</div><div><p class="italico">média geral, de 1 a 4</p><h2>'+nv.nome+'</h2></div></div>'+
+  '<div class="escala">'+NIVEIS.map(function(n,i){return '<div'+(i===r.nivel?' class="aqui"':'')+'><small>'+n.faixa+'</small>'+n.nome.replace("Narrativa ","")+'</div>';}).join("")+'</div>'+
+  '<p class="leitura">'+nv.texto+'</p><p class="passo"><b>Próximo passo</b>'+nv.passo+'</p>'+
+  '<h3>Seus cinco blocos</h3><div class="blocos">'+BLOCOS.map(function(b,i){
+    var c=i===r.forte?" forte":i===r.fragil?" fragil":"";
+    return '<div class="bloco'+c+'"><b>'+b.nome+'</b><div class="trilho"><i style="width:'+(r.medias[i]/4*100)+'%"></i></div><span>'+virg(r.medias[i])+'</span><small>'+b.sub+(c===" forte"?" · bloco mais forte":c===" fragil"?" · bloco mais frágil":"")+'</small></div>';
+  }).join("")+'</div>'+
+  '<div class="ganchos"><div class="gancho"><span class="etiqueta">Bloco mais forte</span><h4>'+f.nome+'</h4><p>'+f.forte+'</p></div>'+
+  '<div class="gancho fragil"><span class="etiqueta">Bloco mais frágil</span><h4>'+g.nome+'</h4><p>'+g.fragil+'</p></div></div>'+
+  '<h3>As histórias que você trouxe</h3><dl class="suas">'+
+  '<div><dt>A história que você gostaria de mudar em 2027</dt><dd>'+esc((S.abertas[11]||"").trim())+'</dd></div>'+
+  '<div><dt>A história que quer contar em dezembro de 2027</dt><dd>'+esc((S.abertas[12]||"").trim())+'</dd></div></dl>'+
+  '<div class="proximo"><h3>Agora, a devolutiva individual</h3>'+
+  '<p>Em uma reunião online de cerca de 45 minutos, a Tainah Veras aprofunda este mapa com você, combina uma prática para testar com a sua equipe e conversa sobre caminhos possíveis.</p>'+
+  '<p>Suas respostas foram enviadas para a Crivo Hub quando você concluiu, e vamos entrar em contato para agendar. Se a aba de confirmação do Google não abriu, use o botão de enviar de novo. Você também pode guardar o seu mapa em PDF.</p>'+
+  '<div class="acoes"><button class="botao" type="button" id="baixar">Baixar em PDF</button><button class="botao claro" type="button" id="copiar">Copiar meu mapa</button><a class="botao claro" id="reenviar" href="'+esc(urlEnvio())+'" target="_blank" rel="noopener">Enviar respostas de novo</a><button class="botao claro" type="button" id="refazer">Responder de novo</button></div>'+
+  '<p class="aviso" id="aviso-copia" role="status" style="color:#ffd9a8"></p><textarea id="copia" readonly hidden aria-label="Seu mapa em texto"></textarea></div>'+
+  '<p class="rodape">O Mapa Narrativo é uma ferramenta de reflexão e conversa, não um teste psicométrico validado. </p>';
+  $("resultado").innerHTML=h;
+}
+document.addEventListener("click",function(e){
+  var c=e.target.closest("#concluir");
+  if(c){
+    var mv=validar();
+    if(mv){e.preventDefault();$("aviso").textContent=mv;return;}
+    if(!c.getAttribute("href"))c.href=urlEnvio();
+    setTimeout(function(){ir(8);},900);
+    return;
+  }
+  var t=e.target.closest("button");if(!t)return;
+  if(t.id==="comecar"){
+    if(!$("aceite").checked){$("aviso-intro").textContent="Marque a caixa de concordância para começar.";return;}
+    S.aceite=true;ir(1);return;
+  }
+  if(t.dataset.ir==="voltar"){ir(S.passo-1);return;}
+  if(t.dataset.ir==="avancar"){var m=validar();if(m){$("aviso").textContent=m;return;}ir(S.passo+1);return;}
+  if(t.id==="refazer"){S={passo:0,resp:{},abertas:{},quem:S.quem,ordem:{},aceite:false};ir(0);return;}
+  if(t.id==="baixar"){
+    var avp=$("aviso-copia");
+    if(!window.jspdf){avp.textContent="O gerador de PDF não carregou. Recarregue a página e tente de novo.";return;}
+    if(!DL){
+      if(window.claude&&window.claude.use&&!t.dataset.tentou){t.dataset.tentou="1";avp.textContent="Preparando o PDF...";window.claude.use("downloads").then(function(x){DL=x;t.click();},function(){t.click();});return;}
+      avp.textContent="Esta forma de abrir a página não permite salvar arquivos. Abra o link no navegador de um computador para baixar o PDF, ou use o botão de copiar.";return;
+    }
+    var blob;
+    try{blob=gerarPDF();}catch(err){avp.textContent="Não foi possível montar o PDF. Use o botão de copiar.";return;}
+    var nome=(S.quem.nome||"").replace(/[^A-Za-zÀ-ÿ0-9 ]/g,"").trim().slice(0,40);
+    avp.textContent="Preparando o PDF...";
+    DL.save({filename:"Mapa Narrativo"+(nome?" - "+nome:"")+".pdf",data:blob}).then(function(){avp.textContent="PDF salvo.";},function(e){
+      var c=e&&e.code;
+      avp.textContent=c==="declined"?"Download cancelado.":c==="rate_limited"?"Aguarde um instante e tente de novo.":c==="host_unavailable"?"Este aplicativo não salva arquivos. Abra a página em um navegador para baixar o PDF.":"Não foi possível salvar o PDF aqui. Use o botão de copiar.";
+    });
+    return;
+  }
+  if(t.id==="copiar"){
+    var txt=resumo(),av=$("aviso-copia"),ta=$("copia");
+    function manual(){ta.hidden=false;ta.value=txt;ta.focus();ta.select();av.textContent="Não deu para copiar automaticamente. Selecione o texto abaixo e copie.";}
+    try{navigator.clipboard.writeText(txt).then(function(){av.textContent="Mapa copiado. Agora é só colar na mensagem ou no e-mail.";},manual);}catch(err){manual();}
+  }
+});
+document.addEventListener("change",function(e){
+  var t=e.target;
+  if(t.type==="radio"){S.resp[+t.name.slice(1)]=+t.value;salvar();var a=$("aviso");if(a)a.textContent="";}
+  if(t.dataset.c){S.quem[t.dataset.c]=t.value;salvar();atualizarConcluir();}
+  if(t.id==="aceite"){S.aceite=t.checked;$("aviso-intro").textContent="";salvar();}
+});
+document.addEventListener("input",function(e){
+  var t=e.target;
+  if(t.dataset.n){S.abertas[t.dataset.n]=t.value;salvar();}
+  if(t.dataset.c){S.quem[t.dataset.c]=t.value;salvar();atualizarConcluir();}
+});
+if(window.claude&&window.claude.use){window.claude.use("downloads").then(function(x){DL=x;var b=$("baixar");if(b&&x&&window.jspdf)b.hidden=false;},function(){});}
+if(S.passo===8){for(var n=1;n<=10;n++)if(!S.resp[n]){S.passo=0;break;}}
+mostrar();
+})();
+</script>
+</body>
+</html>
